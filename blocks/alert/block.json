@@ -1,0 +1,24 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "cpp/alert",
+  "version": "1.0.0",
+  "title": "CPP Site Alert",
+  "category": "cpp",
+  "icon": "megaphone",
+  "description": "Site-wide announcement bar. Managed in Appearance → Site Options.",
+  "attributes": {
+    "align": {
+      "type": "string",
+      "default": "full"
+    }
+  },
+  "supports": {
+    "html": false,
+    "multiple": false,
+    "align": ["full"]
+  },
+  "editorScript": "file:./editor.js",
+  "style": "file:./style.css",
+  "render": "file:./render.php"
+}

@@ -1,0 +1,41 @@
+.cpp-alert {
+    box-sizing: border-box;
+    padding: 0.7rem var(--wp--style--root--padding-right, 1.5rem) 0.7rem var(--wp--style--root--padding-left, 1.5rem);
+    background: var(--wp--preset--color--accent-3);
+    color: var(--wp--preset--color--base);
+    text-align: center;
+}
+
+.cpp-alert__message {
+    margin: 0;
+    font-size: var(--wp--preset--font-size--small);
+    line-height: 1.5;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.cpp-alert a {
+    margin-left: 0.5em;
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+    white-space: nowrap;
+}
+
+.cpp-alert a:hover {
+    text-decoration-thickness: 2px;
+}
+
+/* Editor placeholder when the alert is off */
+.cpp-alert__placeholder {
+    margin: 0;
+    padding: 0.5rem 1rem;
+    border: 1px dashed currentColor;
+    font-size: 13px;
+    text-align: center;
+    opacity: 0.6;
+}
+
+.editor-styles-wrapper .cpp-alert a {
+    pointer-events: none;
+}
