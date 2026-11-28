@@ -139,34 +139,74 @@ function cpp_nav_cta_html($item): string
     return '<div class="cpp-nav__cta">' . do_blocks($button) . '</div>';
 }
 
+/**
+ * Icon name for a social URL, matched on the real domain.
+ * mailto: links get the email icon; anything unrecognized gets the globe.
+ */
+function cpp_nav_social_icon(string $url): string
+{
+    if (stripos($url, 'mailto:') === 0) {
+        return 'email';
+    }
+
+    $domains = [
+        'instagram.com'      => 'instagram',
+        'facebook.com'       => 'facebook',
+        'fb.com'             => 'facebook',
+        'linkedin.com'       => 'linkedin',
+        'lnkd.in'            => 'linkedin',
+        'youtube.com'        => 'youtube',
+        'youtu.be'           => 'youtube',
+        'tiktok.com'         => 'tiktok',
+        'pinterest.com'      => 'pinterest',
+        'pin.it'             => 'pinterest',
+        'x.com'              => 'x',
+        'twitter.com'        => 'x',
+        'threads.net'        => 'threads',
+        'threads.com'        => 'threads',
+        'bsky.app'           => 'bluesky',
+        'spotify.com'        => 'spotify',
+        'podcasts.apple.com' => 'apple-podcasts',
+        'goodreads.com'      => 'goodreads',
+        'amazon.com'         => 'amazon',
+        'amzn.to'            => 'amazon',
+        'substack.com'       => 'substack',
+    ];
+
+    $host = strtolower((string) wp_parse_url($url, PHP_URL_HOST));
+
+    foreach ($domains as $domain => $icon) {
+        // Exact domain or any subdomain of it (www., m., name.substack.com, ...).
+        if ($host === $domain || substr($host, -strlen('.' . $domain)) === '.' . $domain) {
+            return $icon;
+        }
+    }
+
+    return 'website';
+}
+
+/**
+ * Social links list from the Social links menu location.
+ */
 function cpp_nav_social_html(array $items): string
 {
     if (!$items) {
         return '';
     }
 
-    $html = '<ul class="cpp-nav__social">';
+    $html = '';
 
     foreach ($items as $item) {
-        $host = (string) wp_parse_url($item->url, PHP_URL_HOST);
-        $icon = '';
-
-        foreach (['instagram', 'facebook', 'linkedin'] as $name) {
-            if (strpos($host, $name) !== false) {
-                $icon = cpp_blocks_icon($name);
-                break;
-            }
-        }
-
-        $label = wp_strip_all_tags($item->title);
+        $target = $item->target === '_blank' ? ' target="_blank" rel="noopener"' : '';
 
         $html .= sprintf(
-            '<li><a href="%s" aria-label="%s">%s</a></li>',
-            esc_url($item->url),
-            esc_attr($label),
-            $icon ?: esc_html($label)
+            '<li><a href="%s" aria-label="%s"%s>%s</a></li>',
+            esc_url($item->url, ['http', 'https', 'mailto']),
+            esc_attr(wp_strip_all_tags($item->title)),
+            $target,
+            cpp_blocks_icon(cpp_nav_social_icon($item->url))
         );
     }
 
-    return $html . '</ul>';
+    return '<ul class="cpp-nav__social">' . $html . '</ul>';
 }
