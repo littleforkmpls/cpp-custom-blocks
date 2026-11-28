@@ -9,7 +9,6 @@ vendor/
 /.idea
 /.nova
 .novaignore
-.env
 .htaccess
 .well-known
 .DS_Store*
