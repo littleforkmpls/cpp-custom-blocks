@@ -15,12 +15,12 @@
             panelFor(btn).classList.toggle('is-open', state);
         };
 
-        const closeDesktop = (except) => {
-            if (!desktop) {
-                return;
-            }
+        const openDesktopToggles = () => (
+            desktop ? desktop.querySelectorAll('.cpp-nav__sub-toggle[aria-expanded="true"]') : []
+        );
 
-            desktop.querySelectorAll('.cpp-nav__sub-toggle[aria-expanded="true"]').forEach((btn) => {
+        const closeDesktop = (except) => {
+            openDesktopToggles().forEach((btn) => {
                 if (btn === except) {
                     return;
                 }
@@ -50,10 +50,13 @@
                 }
             });
 
+            // Close each dropdown as soon as focus leaves its own menu item.
             desktop.addEventListener('focusout', (e) => {
-                if (!desktop.contains(e.relatedTarget)) {
-                    closeDesktop();
-                }
+                openDesktopToggles().forEach((btn) => {
+                    if (!btn.parentElement.contains(e.relatedTarget)) {
+                        setSub(btn, false);
+                    }
+                });
             });
 
             desktop.addEventListener('keydown', (e) => {
@@ -86,8 +89,10 @@
             openBtn.setAttribute('aria-expanded', 'true');
             document.documentElement.classList.add('cpp-nav-lock');
 
-            const closeBtn = drawer.querySelector('.cpp-nav__close');
-            requestAnimationFrame(() => closeBtn && closeBtn.focus());
+            // Start on the first menu link; fall back to the close button.
+            const firstLink = drawer.querySelector('.cpp-nav__drawer-body a[href]')
+                || drawer.querySelector('.cpp-nav__close');
+            requestAnimationFrame(() => firstLink && firstLink.focus());
         };
 
         const close = (returnFocus = true) => {

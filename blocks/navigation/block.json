@@ -3,16 +3,11 @@
   "apiVersion": 3,
   "name": "cpp/navigation",
   "title": "CPP Navigation",
-  "category": "theme",
+  "category": "cpp",
   "icon": "menu",
   "description": "Header navigation with a slide-in drawer on smaller screens.",
   "supports": {
-    "html": false,
-    "typography": {
-      "fontSize": true,
-      "__experimentalLetterSpacing": true,
-      "__experimentalTextTransform": true
-    }
+    "html": false
   },
   "editorScript": "file:./editor.js",
   "viewScript": "file:./view.js",

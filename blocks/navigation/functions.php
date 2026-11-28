@@ -71,10 +71,10 @@ function cpp_nav_render_list(array $byParent, int $parentId = 0, bool $isSub = f
 
         $html .= '<li class="cpp-nav__item' . ($hasChildren ? ' has-children' : '') . '">';
         $html .= sprintf(
-            '<a href="%s"%s%s>%s</a>',
+            '<a href="%s"%s%s><span class="cpp-nav__label">%s</span></a>',
             esc_url($item->url),
             $isCurrent ? ' aria-current="page"' : '',
-            $item->target ? ' target="' . esc_attr($item->target) . '"' : '',
+            $item->target ? ' target="' . esc_attr($item->target) . '" rel="noopener"' : '',
             esc_html($title)
         );
 
@@ -115,18 +115,28 @@ function cpp_nav_get_cta(array $items)
     return null;
 }
 
+/**
+ * Rendered as a real core Button so its global styles load on the front end.
+ * Honors the menu item's "Open link in a new tab" setting.
+ */
 function cpp_nav_cta_html($item): string
 {
     if (!$item) {
         return '';
     }
 
-    return sprintf(
-        '<div class="wp-block-button cpp-nav__cta">'
-        . '<a class="wp-block-button__link wp-element-button" href="%s">%s</a></div>',
+    $newTab = $item->target === '_blank';
+
+    $button = sprintf(
+        '<!-- wp:buttons --><div class="wp-block-buttons"><!-- wp:button -->'
+        . '<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="%s"%s>%s</a></div>'
+        . '<!-- /wp:button --></div><!-- /wp:buttons -->',
         esc_url($item->url),
+        $newTab ? ' target="_blank" rel="noopener"' : '',
         esc_html(wp_strip_all_tags($item->title))
     );
+
+    return '<div class="cpp-nav__cta">' . do_blocks($button) . '</div>';
 }
 
 function cpp_nav_social_html(array $items): string

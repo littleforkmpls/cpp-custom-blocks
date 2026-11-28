@@ -27,3 +27,14 @@ add_action('init', function () {
         register_block_type(dirname($blockJson));
     }
 });
+
+// Group all CPP blocks in their own inserter category.
+add_filter('block_categories_all', function (array $categories): array {
+    array_unshift($categories, [
+        'slug'  => 'cpp',
+        'title' => 'Connected Purpose Parenting',
+        'icon'  => null,
+    ]);
+
+    return $categories;
+});
