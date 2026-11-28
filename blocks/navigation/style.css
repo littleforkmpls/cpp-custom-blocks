@@ -53,7 +53,7 @@
     font-size: var(--wp--preset--font-size--small);
 }
 
-/* ---------- Hover: line draws in from the left ---------- */
+/* ---------- Hover: line draws in from the left (hover-capable devices only) ---------- */
 .cpp-nav__label {
     position: relative;
 }
@@ -71,14 +71,11 @@
     transition: transform 0.3s ease;
 }
 
-@media (hover: hover) {
-    .cpp-nav a:hover > .cpp-nav__label::after {
+@media (hover: hover) and (pointer: fine) {
+    .cpp-nav a:hover > .cpp-nav__label::after,
+    .cpp-nav a:focus-visible > .cpp-nav__label::after {
         transform: scaleX(1);
     }
-}
-
-.cpp-nav a:focus-visible > .cpp-nav__label::after {
-    transform: scaleX(1);
 }
 
 /* ---------- Desktop ---------- */
