@@ -1,0 +1,21 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "cpp/navigation",
+  "title": "CPP Navigation",
+  "category": "theme",
+  "icon": "menu",
+  "description": "Header navigation with a slide-in drawer on smaller screens.",
+  "supports": {
+    "html": false,
+    "typography": {
+      "fontSize": true,
+      "__experimentalLetterSpacing": true,
+      "__experimentalTextTransform": true
+    }
+  },
+  "editorScript": "file:./editor.js",
+  "viewScript": "file:./view.js",
+  "style": "file:./style.css",
+  "render": "file:./render.php"
+}

@@ -1,0 +1,29 @@
+<?php
+
+/**
+ * Plugin Name: CPP Custom Blocks
+ * Description: Custom blocks for Connected Purpose Parenting.
+ * Version:     1.0.0
+ * Requires at least: 6.5
+ * Requires PHP: 7.4
+ * Author:      Little Fork
+ */
+
+defined('ABSPATH') || exit;
+
+define('CPP_BLOCKS_DIR', __DIR__);
+
+// Shared helpers.
+require_once CPP_BLOCKS_DIR . '/includes/icons.php';
+
+// Per-block helpers: any blocks/{name}/functions.php.
+foreach ((array) glob(CPP_BLOCKS_DIR . '/blocks/*/functions.php') as $cppBlocksFile) {
+    require_once $cppBlocksFile;
+}
+
+// Register every block that has a block.json.
+add_action('init', function () {
+    foreach ((array) glob(CPP_BLOCKS_DIR . '/blocks/*/block.json') as $blockJson) {
+        register_block_type(dirname($blockJson));
+    }
+});
