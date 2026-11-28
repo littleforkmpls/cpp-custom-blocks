@@ -237,6 +237,10 @@
     border-bottom: 1px solid color-mix(in srgb, currentColor 15%, transparent);
 }
 
+.cpp-nav__drawer:focus {
+    outline: none;
+}
+
 .cpp-nav__drawer-head .custom-logo-link {
     display: block;
 }

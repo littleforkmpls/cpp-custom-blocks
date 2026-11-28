@@ -84,15 +84,19 @@
 
         const focusables = () => Array.from(drawer.querySelectorAll('a[href], button:not([disabled])')).filter(isVisible);
 
-        const open = () => {
+        const open = (e) => {
             root.classList.add('is-open');
             openBtn.setAttribute('aria-expanded', 'true');
             document.documentElement.classList.add('cpp-nav-lock');
 
-            // Start on the first menu link; fall back to the close button.
-            const firstLink = drawer.querySelector('.cpp-nav__drawer-body a[href]')
-                || drawer.querySelector('.cpp-nav__close');
-            requestAnimationFrame(() => firstLink && firstLink.focus());
+            // Keyboard (Enter/Space) reports detail 0: jump to the first link.
+            // Tap or click: focus the panel itself, so no focus ring shows.
+            const viaKeyboard = e && e.detail === 0;
+            const target = viaKeyboard
+                ? drawer.querySelector('.cpp-nav__drawer-body a[href]') || drawer.querySelector('.cpp-nav__close')
+                : drawer;
+
+            requestAnimationFrame(() => target && target.focus());
         };
 
         const close = (returnFocus = true) => {

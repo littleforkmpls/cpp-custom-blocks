@@ -31,7 +31,7 @@ $cppDrawerId = wp_unique_id('cpp-nav-drawer-');
 
     <div class="cpp-nav__backdrop" data-cpp-nav-close></div>
 
-    <div class="cpp-nav__drawer" id="<?php echo esc_attr($cppDrawerId); ?>" role="dialog" aria-modal="true" aria-label="Menu">
+    <div class="cpp-nav__drawer" id="<?php echo esc_attr($cppDrawerId); ?>" role="dialog" aria-modal="true" aria-label="Menu" tabindex="-1">
         <div class="cpp-nav__drawer-head">
             <?php echo get_custom_logo(); ?>
             <button type="button" class="cpp-nav__close" data-cpp-nav-close>
