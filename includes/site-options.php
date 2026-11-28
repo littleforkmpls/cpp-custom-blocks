@@ -123,11 +123,14 @@ function cpp_site_options_field(array $args): void
             );
             return;
 
+        case 'textarea':
         case 'code':
             printf(
-                '<textarea id="%s" name="%s" rows="6" class="large-text code">%s</textarea>',
+                '<textarea id="%s" name="%s" rows="%d" class="large-text%s">%s</textarea>',
                 esc_attr($id),
                 esc_attr($name),
+                $type === 'code' ? 6 : 3,
+                $type === 'code' ? ' code' : '',
                 esc_textarea((string) $value)
             );
             break;

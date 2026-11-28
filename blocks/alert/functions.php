@@ -32,7 +32,7 @@ add_action('admin_init', function () {
 
     $fields = [
         'enabled'  => ['Status', 'checkbox', 'Enable the site alert.'],
-        'message'  => ['Message', 'text', 'Enter a short line of text with links allowed'],
+        'message'  => ['Message', 'textarea', 'Enter a short line of text with links allowed'],
         'end_date' => ['End date', 'date', 'Optional. The alert will be automatically disabled after this day.'],
     ];
 
