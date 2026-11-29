@@ -2,7 +2,7 @@
 
 defined('ABSPATH') || exit;
 
-$cppItems = cpp_nav_get_items('cpp-primary');
+$cppItems = cpp_menu_get_items('cpp-primary');
 
 if (!$cppItems) {
     if (defined('REST_REQUEST') && REST_REQUEST) {
@@ -11,9 +11,9 @@ if (!$cppItems) {
     return;
 }
 
-$cppTree     = cpp_nav_tree($cppItems);
+$cppTree     = cpp_menu_tree($cppItems);
 $cppCta      = cpp_nav_cta_html(cpp_nav_get_cta($cppItems));
-$cppSocial   = cpp_nav_social_html(cpp_nav_get_items('cpp-social'));
+$cppSocial   = cpp_social_html(cpp_menu_get_items('cpp-social'));
 $cppDrawerId = wp_unique_id('cpp-nav-drawer-');
 ?>
 <div <?php echo get_block_wrapper_attributes(['class' => 'cpp-nav', 'data-cpp-nav' => '']); ?>>

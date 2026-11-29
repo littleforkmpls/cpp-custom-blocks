@@ -1,0 +1,16 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "cpp/social-links",
+  "version": "1.0.0",
+  "title": "CPP Social Links",
+  "category": "cpp",
+  "icon": "share",
+  "description": "Social icons from the Social links menu.",
+  "supports": {
+    "html": false
+  },
+  "editorScript": "file:./editor.js",
+  "style": "file:./style.css",
+  "render": "file:./render.php"
+}

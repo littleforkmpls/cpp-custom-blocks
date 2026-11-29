@@ -13,9 +13,11 @@ defined('ABSPATH') || exit;
 
 define('CPP_BLOCKS_DIR', __DIR__);
 
-// Shared code: icons, Site Options page, Advanced snippets.
-foreach ((array) glob(CPP_BLOCKS_DIR . '/includes/*.php') as $cppBlocksFile) {
-    require_once $cppBlocksFile;
+// Shared helpers (icons, menus) and the Site Options page with its tabs.
+foreach (['includes', 'options'] as $cppBlocksDir) {
+    foreach ((array) glob(CPP_BLOCKS_DIR . '/' . $cppBlocksDir . '/*.php') as $cppBlocksFile) {
+        require_once $cppBlocksFile;
+    }
 }
 
 // Per-block helpers: any blocks/{name}/functions.php.
